@@ -1,0 +1,13 @@
+<div class="product-card">
+  <img [src]="productData.img" alt="{{ productData.name }}" class="product-image" />
+
+  <div class="product-info">
+    <button (click)="onClickNext()">Next</button>
+    <span *ngIf="costly" class="badge rounded-pill text-bg-danger">costly</span>
+    <h2 class="product-name">{{ productData.name }}</h2>
+    <p class="product-description">{{ productData.description }}</p>
+    <p class="product-price">₹{{ productData.price | number }}</p>
+
+    <button class="buy-button">Buy Now</button>
+  </div>
+</div>

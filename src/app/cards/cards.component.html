@@ -1,0 +1,31 @@
+
+<div  class="row">
+<app-add-products></app-add-products>
+<div *ngFor="let product of products" class="col-md-4">
+<!-- {{products | json}} -->
+<div class="card h-100 shadow-sm">
+<img [src]="product.img" class="card-img-top" alt="Product 1">
+<div class="card-body">
+<h5 class="card-title">{{product['name'] | titlecase}}</h5>
+<p class="card-text">{{product['description']}}</p>
+<b [ngClass]="{'custom-badge':product.price>50000}">Price:{{product.price | currency:'INR'}}</b>
+<br>
+<br>
+<button class="button1" (click)="onAddtoCart()"> Add to Cart
+</button>
+<button class="btn btn-danger mx-2" (click)="onDeleteProduct(product.id)">Delete</button>
+<button class="btn btn-info" (click)="onClickGo(product.id)">Go</button>
+</div>
+</div>
+</div>
+</div>
+<!-- <div *ngIf="products.length===0">
+<h1 class="text-center">No Products Available</h1>
+</div>
+<div *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]">
+{{num}}X{{n}} = {{num*n}}
+</div>
+
+<button class="button1" (click)="clickMe()">Click Me
+</button><br>
+<h1 [ngClass]="{'badge text-bg-primary':i%2===0}" *ngFor="let i of count2">{{i}}</h1> -->

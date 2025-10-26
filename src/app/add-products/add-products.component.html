@@ -1,0 +1,56 @@
+<p class="d-inline-flex gap-1">
+  <a class="btn btn-primary" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Add Products
+  </a>
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+    Button with data-bs-target
+  </button>
+</p>
+<div class="collapse" id="collapseExample">
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Name</label>
+    <input formControlName="name" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+    <p *ngIf="productForm.get('name')?.errors?.['required'] && (submitted || productForm.get('name')?.touched)" class="text-danger">
+      Name is compulsory.
+    </p>
+    <p *ngIf="productForm.get('name')?.errors?.['minlength'] && (submitted || productForm.get('name')?.touched)" class="text-danger">
+      Minimum length is {{productForm.get('name')?.errors?.['minlength']?.['requiredLength']}}
+    </p>
+     <p *ngIf="productForm.get('name')?.errors?.['notAllowed'] && (submitted || productForm.get('name')?.touched)" class="text-danger">
+      Name not Allowed {{productForm.get('name')?.errors?.['notAllowed']}}
+    </p>
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Description</label>
+    <input formControlName="description" type="text" class="form-control" id="exampleInputPassword1">
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleCheck1" class="form-label">Price</label>
+    <input formControlName="price" type="number" class="form-control" id="exampleCheck1">
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+
+<!-- <form #productForm="ngForm" (ngSubmit)="onSubmit(productForm)">
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Name</label>
+    <input name="name" ngModel #name="ngModel" type="text" required class="form-control" id="exampleInputEmai" aria-describedby="emailHelp">
+    <p *ngIf="name.invalid && submitted">Name is Compulsory</p>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Description</label>
+    <input name="description" ngModel #description="ngModel" type="text" required class="form-control" id="exampleInputPassword1">
+  </div>
+  <div class="mb-3">
+    <label for="exampleCheck1">Price</label>
+    <input  name="price" ngModel #price="ngModel" type="number" required class="form-control" id="exampleCheck1">
+    <p *ngIf="price.invalid && submitted">price is Compulsory</p>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form> -->
+</div>
